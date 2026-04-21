@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Ridhima | My Eternal Universe ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ffccd5;
+            --dark: #080808;
+            --glass: rgba(255, 255, 255, 0.1);
+            --aura: rgba(255, 77, 109, 0.5);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0; font-family: 'Quicksand', sans-serif;
+            background: var(--dark); color: white;
+            overflow-x: hidden; scroll-behavior: smooth;
+            transition: background 0.8s ease;
+        }
+
+        #canvas-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+
+        /* --- MOOD AURA PICKER --- */
+        .aura-picker {
+            position: fixed; top: 20px; right: 20px; display: flex; gap: 12px; z-index: 2000;
+            background: rgba(0,0,0,0.4); padding: 10px; border-radius: 30px; border: 1px solid var(--glass);
+        }
+        .aura-dot {
+            width: 25px; height: 25px; border-radius: 50%; border: 2px solid white; cursor: pointer;
+            transition: 0.3s;
+        }
+        .aura-dot:hover { transform: scale(1.2); }
+
+        /* Heart & Emoji Bursts */
+        .particle {
+            position: fixed; pointer-events: none; z-index: 10000;
+            animation: fly 1.5s ease-out forwards;
+        }
+        @keyframes fly {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -300%) scale(2.5) rotate(45deg); opacity: 0; }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center; padding: 20px;
+        }
+        .hero h1 { font-family: 'Dancing Script'; font-size: clamp(3rem, 10vw, 6.5rem); color: var(--primary); margin: 0; text-shadow: 0 0 20px var(--aura); }
+        .timer-box {
+            margin-top: 20px; padding: 15px 40px; border-radius: 50px;
+            background: var(--glass); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1);
+            font-size: 1.2rem; letter-spacing: 2px;
+        }
+
+        /* Slideshow Section */
+        .slideshow-section { padding: 80px 20px; text-align: center; }
+        .slideshow-outer {
+            position: relative; max-width: 800px; margin: 0 auto;
+            border-radius: 30px; border: 4px solid var(--glass);
+            padding: 10px; background: rgba(0,0,0,0.5);
+        }
+        .slideshow-container { position: relative; height: 500px; overflow: hidden; border-radius: 20px; background: #000; }
+        .slide { position: absolute; width: 100%; height: 100%; opacity: 0; transition: 1.2s ease-in-out; transform: scale(1.1); }
+        .slide.active { opacity: 1; transform: scale(1); }
+        .slide img { width: 100%; height: 100%; object-fit: contain; }
+        .slide-caption {
+            position: absolute; bottom: 0; width: 100%; padding: 30px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            font-family: 'Dancing Script'; font-size: 1.8rem; color: var(--secondary);
+        }
+        .controls-row { margin-top: 25px; display: flex; justify-content: center; align-items: center; gap: 15px; }
+        .btn-slide {
+            background: var(--glass); border: 1px solid var(--primary); color: white;
+            width: 50px; height: 50px; border-radius: 50%; cursor: pointer;
+            transition: 0.3s; display: flex; align-items: center; justify-content: center;
+        }
+        .btn-slide:hover { background: var(--primary); transform: scale(1.1); }
+        .btn-main { background: var(--primary); padding: 12px 30px; border-radius: 50px; border: none; color: white; font-weight: bold; cursor: pointer; }
+
+        /* Envelope Letter */
+        .letter-section { padding: 100px 20px; text-align: center; }
+        .envelope-wrapper {
+            position: relative; width: 280px; height: 180px; background: #f08080;
+            margin: 0 auto; cursor: pointer; transition: 0.5s;
+            border-radius: 0 0 10px 10px; box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        .envelope-wrapper::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            border-left: 140px solid transparent; border-right: 140px solid transparent;
+            border-top: 100px solid #ff4d6d; z-index: 2; transition: 0.5s; transform-origin: top;
+        }
+        .envelope-wrapper.open::before { transform: rotateX(180deg); z-index: 0; }
+        .revealed-letter {
+            display: none; max-width: 800px; margin: 40px auto; background: white;
+            color: #333; padding: 40px; border-radius: 20px; border-left: 8px solid var(--primary);
+            text-align: left; line-height: 1.8; font-size: 1.1rem; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        /* Scratch Card */
+        .scratch-container {
+            position: relative; width: 320px; height: 200px; margin: 50px auto;
+            background: white; color: #333; border-radius: 20px;
+            display: flex; align-items: center; justify-content: center; padding: 20px;
+        }
+        canvas#scratch-canvas { position: absolute; top: 0; left: 0; cursor: crosshair; border-radius: 20px; }
+
+        /* Floating UI */
+        .fab-container { position: fixed; bottom: 100px; right: 20px; display: flex; flex-direction: column; gap: 15px; z-index: 1000; }
+        .fab { width: 55px; height: 55px; border-radius: 50%; border: none; background: var(--primary); color: white; font-size: 1.3rem; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        
+        .music-bar {
+            position: fixed; bottom: 30px; left: 30px; background: rgba(0,0,0,0.8);
+            padding: 12px 25px; border-radius: 50px; border: 1px solid var(--primary);
+            display: flex; align-items: center; gap: 12px; cursor: pointer; z-index: 1000;
+        }
+    </style>
+</head>
+<body onclick="spawnParticle(event, '❤️')">
+
+    <canvas id="canvas-bg"></canvas>
+
+    <!-- Color Aura Picker -->
+    <div class="aura-picker">
+        <div class="aura-dot" style="background:#ff4d6d" onclick="setAura('#ff4d6d', '#1a050d')"></div>
+        <div class="aura-dot" style="background:#a29bfe" onclick="setAura('#a29bfe', '#0c0b1a')"></div>
+        <div class="aura-dot" style="background:#fdcb6e" onclick="setAura('#fdcb6e', '#1a1305')"></div>
+    </div>
+
+    <div class="fab-container">
+        <button class="fab" onclick="spawnShower('🫂')">🫂</button>
+        <button class="fab" onclick="spawnShower('💋')">💋</button>
+    </div>
+
+    <div class="music-bar" onclick="toggleMusic()">
+        <span id="playIcon">▶</span>
+        <span style="font-size:0.7rem; letter-spacing:2px; font-weight:bold;">FOR MY RIDHIMA</span>
+        <audio id="audioTrack" loop>
+            <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <section class="hero">
+        <p style="text-transform:uppercase; letter-spacing:6px; opacity:0.6; font-size:0.8rem;">To My Lifepartner, My Baby</p>
+        <h1 id="main-name">Ridhima Chawla</h1>
+        <div class="timer-box">
+            <span id="d">000</span> DAYS | <span id="t">00:00:00</span>
+        </div>
+    </section>
+
+    <!-- Slideshow -->
+    <section class="slideshow-section">
+        <div class="slideshow-outer">
+            <div class="slideshow-container" id="s-container">
+                <div class="slide active">
+                    <img src="https://raw.githubusercontent.com/vanshchawla3471-ai/ridhima/main/img1.jpg.jpeg">
+                    <div class="slide-caption">Since August 16th—The day my heart found its home.</div>
+                </div>
+                <div class="slide">
+                    <img src="https://raw.githubusercontent.com/vanshchawla3471-ai/ridhima/main/img2.jpg.png">
+                    <div class="slide-caption">You make every day feel like absolute magic.</div>
+                </div>
+                <div class="slide">
+                    <img src="https://raw.githubusercontent.com/vanshchawla3471-ai/ridhima/main/img3.jpg.jpeg">
+                    <div class="slide-caption">Your smile is the most beautiful thing in my world.</div>
+                </div>
+                <div class="slide">
+                    <img src="https://raw.githubusercontent.com/vanshchawla3471-ai/ridhima/main/img4.jpg.jpeg">
+                    <div class="slide-caption">I choose you, today and for all my forevers. ❤️</div>
+                </div>
+                <div class="slide">
+                    <img src="https://raw.githubusercontent.com/vanshchawla3471-ai/ridhima/main/img5.jpg.jpeg">
+                    <div class="slide-caption">You are the dream I never want to wake up from.</div>
+                </div>
+                <div class="slide">
+                    <img src="https://raw.githubusercontent.com/vanshchawla3471-ai/ridhima/main/img7.jpg.jpeg">
+                    <div class="slide-caption">My favorite soul, my favorite view.</div>
+                </div>
+            </div>
+            <div class="controls-row">
+                <button class="btn-slide" onclick="moveSlide(-1)">❮</button>
+                <button class="btn-main" id="autoBtn" onclick="toggleAuto()">START SHOW</button>
+                <button class="btn-slide" onclick="moveSlide(1)">❯</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="letter-section">
+        <div class="envelope-wrapper" id="envelope" onclick="revealLetter()">
+            <div style="position:absolute; top:80px; left:50%; transform:translateX(-50%); z-index:3; font-size:2rem;" id="seal">❤️</div>
+        </div>
+        <div class="revealed-letter" id="letterBox">
+            <h3 style="font-family:'Dancing Script'; font-size:2.5rem; color:var(--primary); margin-top:0;">My Dearest Ridhima,</h3>
+            <div id="typewriter"></div>
+        </div>
+    </section>
+
+    <section style="text-align:center; padding:100px 20px;">
+        <h2 style="font-family:'Dancing Script'; font-size:2.5rem;">Scratch for a hidden secret...</h2>
+        <div class="scratch-container">
+            <strong>Ridhima, you are my today, my tomorrow, and my forever. ❤️</strong>
+            <canvas id="scratch-canvas" width="320" height="200"></canvas>
+        </div>
+    </section>
+
+    <script>
+        // Aura Mood Controller
+        function setAura(color, bg) {
+            document.documentElement.style.setProperty('--primary', color);
+            document.documentElement.style.setProperty('--aura', color + '80');
+            document.body.style.background = bg;
+        }
+
+        // Background particles
+        const cvs = document.getElementById('canvas-bg');
+        const ctx = cvs.getContext('2d');
+        let pts = [];
+        function res() { cvs.width = window.innerWidth; cvs.height = window.innerHeight; }
+        window.onresize = res; res();
+        class Pt {
+            constructor() { this.x=Math.random()*cvs.width; this.y=Math.random()*cvs.height; this.v=Math.random()*0.5 + 0.2; }
+            upd() { this.y-=this.v; if(this.y<0) this.y=cvs.height; }
+            drw() { ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--primary'); ctx.globalAlpha=0.4; ctx.beginPath(); ctx.arc(this.x,this.y,1.5,0,Math.PI*2); ctx.fill(); }
+        }
+        for(let i=0; i<80; i++) pts.push(new Pt());
+        function loop() { ctx.clearRect(0,0,cvs.width,cvs.height); pts.forEach(p=>{p.upd();p.drw();}); requestAnimationFrame(loop); }
+        loop();
+
+        // Particles
+        function spawnParticle(e, char) {
+            const h = document.createElement('div');
+            h.className = 'particle'; h.innerHTML = char;
+            h.style.left = e.clientX + 'px'; h.style.top = e.clientY + 'px';
+            h.style.fontSize = (Math.random()*20 + 20) + 'px';
+            document.body.appendChild(h);
+            setTimeout(()=>h.remove(), 1500);
+        }
+        function spawnShower(char) { for(let i=0; i<15; i++) { setTimeout(() => { spawnParticle({clientX: Math.random()*window.innerWidth, clientY: window.innerHeight}, char); }, i * 100); } }
+
+        // Slideshow
+        let slideIdx = 0; let autoTimer;
+        const slides = document.querySelectorAll('.slide');
+        function moveSlide(n) { slides[slideIdx].classList.remove('active'); slideIdx = (slideIdx + n + slides.length) % slides.length; slides[slideIdx].classList.add('active'); }
+        function toggleAuto() {
+            const btn = document.getElementById('autoBtn');
+            if(btn.innerText === "START SHOW") { btn.innerText = "PAUSE SHOW"; autoTimer = setInterval(()=>moveSlide(1), 3500); }
+            else { btn.innerText = "START SHOW"; clearInterval(autoTimer); }
+        }
+
+        // Timer (August 16, 2024)
+        const start = new Date("2024-08-16T00:00:00");
+        setInterval(() => {
+            const diff = new Date() - start;
+            document.getElementById('d').innerText = Math.floor(diff/864e5);
+            document.getElementById('t').innerText = new Date(diff).toISOString().substr(11,8);
+        }, 1000);
+
+        // Letter
+        const fullLetter = `You are my today, my tomorrow, and my forever. I’ve been thinking about you and us a lot lately, and I just want to say something from my heart, in the simplest way I can.\n\nI love you.\n\nAnd not just as a feeling in the moment, but as something that has quietly become a part of me. Something steady. Something real.\n\nWhen I say I want a forever with you, I don’t mean a perfect story where nothing ever goes wrong. I mean something deeper than that. I mean choosing you every single day, even when life gets messy, even when things aren’t easy, even when we don’t fully understand each other in the moment—but still choosing to understand each other anyway.\n\nI want to be someone you can rely on. Someone who doesn’t leave when things get difficult. Someone who listens, who learns you better with time, who grows with you instead of away from you.\n\nI don’t just want the happy moments with you. I want the real ones too. The quiet days, the imperfect days, the days where we’re figuring things out together. Because to me, that’s what forever actually means—not never having problems, but never giving up on each other.\n\nYou’ve become someone I don’t want to lose. Someone I want to build memories with, laugh with, grow with, and stand beside no matter what life brings.\n\nSo this is my promise to you, in the most honest way I can say it: I’m here with you, not temporarily, not halfway, but fully. And if you choose me too, I want to keep choosing you for as long as life allows us to.\n\nNo games. No doubts. Just something real between us that we protect and care for together.\n\nI don’t know what the future holds, but I know that if you’re in it with me, I want to try my best to make it beautiful with you.\n\nForever isn’t just a word to me—it’s a decision. And I choose you.`;
+
+        function revealLetter() {
+            document.getElementById('envelope').classList.add('open');
+            document.getElementById('seal').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('letterBox').style.display = 'block';
+                typeWriter();
+                document.getElementById('letterBox').scrollIntoView({ behavior: 'smooth' });
+            }, 600);
+        }
+        let charIdx = 0;
+        function typeWriter() { if (charIdx < fullLetter.length) { let char = fullLetter.charAt(charIdx); document.getElementById('typewriter').innerHTML += char === '\n' ? '<br>' : char; charIdx++; setTimeout(typeWriter, 35); } }
+
+        // Scratch
+        const sCvs = document.getElementById('scratch-canvas');
+        const sCtx = sCvs.getContext('2d');
+        sCtx.fillStyle = '#ff4d6d'; sCtx.fillRect(0,0,320,200);
+        sCtx.font = "bold 18px Quicksand"; sCtx.fillStyle = "white"; sCtx.fillText("Scratch for a secret...", 65, 100);
+        function scratch(e) {
+            const rect = sCvs.getBoundingClientRect();
+            const x = (e.pageX || e.touches[0].pageX) - rect.left - window.scrollX;
+            const y = (e.pageY || e.touches[0].pageY) - rect.top - window.scrollY;
+            sCtx.globalCompositeOperation = 'destination-out';
+            sCtx.beginPath(); sCtx.arc(x, y, 25, 0, Math.PI*2); sCtx.fill();
+        }
+        sCvs.addEventListener('mousemove', e => { if(e.buttons==1) scratch(e); });
+        sCvs.addEventListener('touchmove', e => scratch(e));
+
+        function toggleMusic() {
+            const a = document.getElementById('audioTrack');
+            const icon = document.getElementById('playIcon');
+            if(a.paused) { a.play(); icon.innerText = '||'; }
+            else { a.pause(); icon.innerText = '▶'; }
+        }
+    </script>
+</body>
+</html>
